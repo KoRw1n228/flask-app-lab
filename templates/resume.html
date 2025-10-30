@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Резюме{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <img src="{{ url_for('static', filename='images/my_photo.jpg') }}" 
+                 alt="Моє фото" 
+                 class="profile-img img-fluid mb-3">
+            <h3>Микитин Денис</h3>
+            <p class="text-muted">Веб-розробник</p>
+        </div>
+
+        <div class="col-md-8">
+            <section id="about">
+                <h2>Про себе</h2>
+                <p>Моя головна ціль — не просто вивчити теорію,
+                 а й здобути практичний досвід, створюючи реальні проекти.
+                 Мене мотивує динамічність IT-сфери та можливість вирішувати складні задачі за допомогою коду. 
+                 Цей сайт — моє портфоліо та місце, де я ділюся своїм шляхом у професії.</p>
+            </section>
+
+            <section id="skills">
+                <h2>Навички</h2>
+                <ul>
+                    <li>HTML5, CSS3, JavaScript</li>
+                    <li>Python (Flask)</li>
+                    <li>Git & GitHub</li>
+                    <li>Bootstrap</li>
+                </ul>
+            </section>
+
+            <section id="education">
+                <h2>Освіта</h2>
+                <p>Карпатський Національний Університет,
+                 Інженерія програмного забезпечення,
+                 2023-2027</p>
+            </section>
+            
+            <section id="experience">
+                <h2>Досвід роботи / Проекти</h2>
+                <p>Поки відсутній</p>
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+.profile-img {
+    max-width: 200px;
+    height: auto;
+    border-radius: 50%; /* Робимо фото круглим */
+}
+
+section {
+    margin-bottom: 2rem; /* Додаємо відступ між секціями */
+}
