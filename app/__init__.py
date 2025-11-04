@@ -1,12 +1,20 @@
 from flask import Flask
 
-# Створюємо екземпляр нашого додатку
+# 1. СТВОРЕННЯ APP (РЯДОК 3)
 app = Flask(__name__)
 
-# Цей рядок завантажить конфігурацію з файлу config.py [cite: 33]
-# Ми створимо цей файл на наступному кроці
+# 2. ЗАВАНТАЖЕННЯ КОНФІГУРАЦІЇ (РЯДОК 6)
+# ЦЕЙ РЯДОК МАЄ БУТИ ТУТ, ПЕРЕД УСІМА ІНШИМИ ІМПОРТАМИ
 app.config.from_pyfile('../config.py')
 
-# Імпортуємо наші маршрути (views)
-# Цей імпорт має бути *після* створення 'app'
-from app import views
+# 3. РЕЄСТРАЦІЯ МАРШРУТІВ ТА BLUEPRINT-ІВ (ПІСЛЯ КОНФІГУРАЦІЇ)
+# Маршрути з lab2 (/, /contacts)
+from app import views 
+
+# --- Реєстрація 'users' ---
+from app.users import users_bp
+app.register_blueprint(users_bp, url_prefix='/users') 
+
+# --- Реєстрація 'products' ---
+from app.products import products_bp
+app.register_blueprint(products_bp, url_prefix='/products')
