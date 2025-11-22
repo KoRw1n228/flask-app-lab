@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title">{{ post.title }}</h1>
+            <span class="badge bg-secondary">{{ post.category }}</span>
+            
+            <p class="text-muted mt-2">
+                Posted on {{ post.posted.strftime('%Y-%m-%d %H:%M') }} 
+                by {{ post.author }}
+            </p>
+            
+            <hr>
+            
+            <p class="card-text" style="white-space: pre-line;">
+                {{ post.content }}
+            </p>
+            
+            <div class="mt-4">
+                <a href="{{ url_for('posts.update_post', id=post.id) }}" class="btn btn-warning">
+                    Edit
+                </a>
+                <a href="{{ url_for('posts.delete_post', id=post.id) }}" class="btn btn-danger">
+                    Delete
+                </a>
+                <a href="{{ url_for('posts.get_posts') }}" class="btn btn-outline-secondary ms-2">
+                    Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

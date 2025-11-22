@@ -1,30 +1,45 @@
-import logging
-from flask import Flask
- 
-logging.basicConfig(
-    filename='app.log', 
-    level=logging.INFO, 
-    format='%(asctime)s %(levelname)s: %(message)s'
-)
+from flask import Flask, render_template
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from config import config_modes
 
-app = Flask(__name__)
-from flask import Flask
+# Ініціалізація розширень
+db = SQLAlchemy()
+migrate = Migrate()
 
-# 1. СТВОРЕННЯ APP (РЯДОК 3)
-app = Flask(__name__)
+def create_app(config_name='default'):
+    app = Flask(__name__)
 
-# 2. ЗАВАНТАЖЕННЯ КОНФІГУРАЦІЇ (РЯДОК 6)
-# ЦЕЙ РЯДОК МАЄ БУТИ ТУТ, ПЕРЕД УСІМА ІНШИМИ ІМПОРТАМИ
-app.config.from_pyfile('../config.py')
+    # Завантаження конфігурації
+    # Використовуємо config_modes, як ми виправили раніше
+    app.config.from_object(config_modes[config_name])
 
-# 3. РЕЄСТРАЦІЯ МАРШРУТІВ ТА BLUEPRINT-ІВ (ПІСЛЯ КОНФІГУРАЦІЇ)
-# Маршрути з lab2 (/, /contacts)
-from app import views 
+    # Ініціалізація розширень з додатком
+    db.init_app(app)
+    migrate.init_app(app, db)
 
-# --- Реєстрація 'users' ---
-from app.users import users_bp
-app.register_blueprint(users_bp, url_prefix='/users') 
+    # ---------------------------------------
+    # Реєстрація Blueprints
+    # ---------------------------------------
 
-# --- Реєстрація 'products' ---
-from app.products import products_bp
-app.register_blueprint(products_bp, url_prefix='/products')
+    # 1. Користувачі
+    from app.users import users_bp
+    app.register_blueprint(users_bp, url_prefix='/users')
+
+    # 2. Пости (Блог)
+    from app.posts import posts_bp
+    app.register_blueprint(posts_bp, url_prefix='/post')
+
+    # 3. Головні сторінки (Main)
+    # Ми беремо main_bp з app/views.py
+    from app.views import main_bp
+    app.register_blueprint(main_bp)
+
+    # ---------------------------------------
+    # Обробка помилок
+    # ---------------------------------------
+    @app.errorhandler(404)
+    def not_found(e):
+        return render_template('404.html'), 404
+
+    return app
