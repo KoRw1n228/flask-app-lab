@@ -1,3 +1,13 @@
+import logging
+from flask import Flask
+ 
+logging.basicConfig(
+    filename='app.log', 
+    level=logging.INFO, 
+    format='%(asctime)s %(levelname)s: %(message)s'
+)
+
+app = Flask(__name__)
 from flask import Flask
 
 # 1. СТВОРЕННЯ APP (РЯДОК 3)
