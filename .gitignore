@@ -1,1 +1,8 @@
+venv/
 .venv/
+env/
+*.db
+instance/
+*.sqlite3
+__pycache__/
+*.pyc

@@ -32,3 +32,6 @@ class ContactForm(FlaskForm):
     ])
     
     submit = SubmitField("Надіслати")
+    class MovieForm(FlaskForm):
+        user_id = SelectField('Author', coerce=int)
+    submit = SubmitField('Save')

@@ -14,7 +14,17 @@
                         <a class="nav-link" href="/contacts">Контакти</a>
                     </li>
                     <li class="nav-item">
-    <a class="nav-link" href="{{ url_for('posts.get_posts') }}">Блог</a>
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('movies.index') }}">Всі Фільми</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('movies.create') }}">Додати фільм</a>
+    </li>
+
+</ul>
 </li>
                 </ul>
             </div>

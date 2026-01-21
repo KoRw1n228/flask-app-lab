@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template
 
+
 # Створюємо Blueprint для основних сторінок
 main_bp = Blueprint('main', __name__)
 

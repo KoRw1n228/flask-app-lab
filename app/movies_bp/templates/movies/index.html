@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Список фільмів</h1>
+    <a href="{{ url_for('movies.create') }}" class="btn btn-primary mb-3">Додати фільм</a>
+
+    {% for movie in movies %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h3 class="card-title">{{ movie.title }}</h3>
+            <p class="card-text">{{ movie.description }}</p>
+            <p><strong>Автор:</strong> {{ movie.author.username if movie.author else 'Невідомий' }}</p>
+            
+            <p>
+                <strong>Теги:</strong>
+                {% for tag in movie.tags %}
+                    <span class="badge bg-secondary">{{ tag.name }}</span>
+                {% endfor %}
+            </p>
+        </div>
+    </div>
+    {% else %}
+        <p>Фільмів поки немає.</p>
+    {% endfor %}
+</div>
+{% endblock %}

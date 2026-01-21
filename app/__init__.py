@@ -1,45 +1,30 @@
-from flask import Flask, render_template
+from flask import Flask, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
-from config import config_modes
+from flask_login import LoginManager
 
-# Ініціалізація розширень
 db = SQLAlchemy()
 migrate = Migrate()
+login_manager = LoginManager()
+login_manager.login_view = 'auth.login'
 
-def create_app(config_name='default'):
+def create_app():
     app = Flask(__name__)
+    app.config['SECRET_KEY'] = 'secret'
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///site.db'
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # Завантаження конфігурації
-    # Використовуємо config_modes, як ми виправили раніше
-    app.config.from_object(config_modes[config_name])
-
-    # Ініціалізація розширень з додатком
     db.init_app(app)
     migrate.init_app(app, db)
+    login_manager.init_app(app)
 
-    # ---------------------------------------
-    # Реєстрація Blueprints
-    # ---------------------------------------
+    
+    from app.movies_bp.views import movies_bp
+    app.register_blueprint(movies_bp, url_prefix='/movies')
+    
 
-    # 1. Користувачі
-    from app.users import users_bp
-    app.register_blueprint(users_bp, url_prefix='/users')
-
-    # 2. Пости (Блог)
-    from app.posts import posts_bp
-    app.register_blueprint(posts_bp, url_prefix='/post')
-
-    # 3. Головні сторінки (Main)
-    # Ми беремо main_bp з app/views.py
-    from app.views import main_bp
-    app.register_blueprint(main_bp)
-
-    # ---------------------------------------
-    # Обробка помилок
-    # ---------------------------------------
-    @app.errorhandler(404)
-    def not_found(e):
-        return render_template('404.html'), 404
+    @app.route('/')
+    def home():
+        return redirect(url_for('movies.index'))
 
     return app
