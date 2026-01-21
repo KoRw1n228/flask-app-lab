@@ -1,8 +1,8 @@
-"""Fixed models
+"""Recreate db with auth
 
-Revision ID: bd12210b914e
+Revision ID: f8639fa820de
 Revises: 
-Create Date: 2026-01-21 19:33:36.359365
+Create Date: 2026-01-21 21:37:16.706848
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'bd12210b914e'
+revision = 'f8639fa820de'
 down_revision = None
 branch_labels = None
 depends_on = None

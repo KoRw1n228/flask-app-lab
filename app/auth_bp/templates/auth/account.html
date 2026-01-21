@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Профіль користувача</h1>
+    <p>Ім'я: {{ current_user.username }}</p>
+    <p>Email: {{ current_user.email }}</p>
+    <a href="{{ url_for('auth.all_users') }}" class="btn btn-secondary">Список всіх користувачів</a>
+{% endblock %}

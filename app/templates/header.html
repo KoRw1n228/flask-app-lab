@@ -1,32 +1,43 @@
-<header class="bg-dark text-white">
+<header class="bg-dark text-white mb-4">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="/">Моє Резюме</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="navbar-brand" href="{{ url_for('movies.index') }}">Movies App</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Резюме</a>
+                        <a class="nav-link" href="{{ url_for('movies.index') }}">Всі Фільми</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/contacts">Контакти</a>
+                        <a class="nav-link" href="{{ url_for('movies.create') }}">Додати фільм</a>
                     </li>
                     <li class="nav-item">
-<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-    
-    <li class="nav-item">
-        <a class="nav-link" href="{{ url_for('movies.index') }}">Всі Фільми</a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="{{ url_for('movies.create') }}">Додати фільм</a>
-    </li>
-
-</ul>
-</li>
+                        <a class="nav-link" href="{{ url_for('movies.about') }}">Про нас</a>
+                    </li>
                 </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{{ url_for('auth.account') }}">
+                                👤 {{ current_user.username }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-secondary btn-sm text-light ms-2" href="{{ url_for('auth.logout') }}">Вихід</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.login') }}">Вхід</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.register') }}">Реєстрація</a>
+                        </li>
+                    {% endif %} </ul>
             </div>
         </div>
     </nav>
